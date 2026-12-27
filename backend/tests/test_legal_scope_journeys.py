@@ -283,7 +283,7 @@ class AuditorJourneyTests(obligation_fixture.ObligationFixture):
         actions = {e["payload"].get("action") for e in history if e["event_type"] == "LEGAL_ACTIVITY_RECORDED"}
         self.assertTrue({"obligation_created", "obligation_deadline_confirmed"} <= actions)
         snapshot = audit_export.snapshot(self.db, actor_id=self.frank.id, workspace_id=self.ws,
-                                         as_of=datetime(2026, 12, 2, tzinfo=UTC), current_terms_version=TERMS)
+                                         as_of=datetime.now(UTC) + timedelta(seconds=1), current_terms_version=TERMS)
         self.assertTrue(snapshot["obligations"][0]["due_by_as_of"])
         findings = audit_export.create_findings_export(self.db, actor_id=self.frank.id, workspace_id=self.ws,
                                                        current_terms_version=TERMS)
